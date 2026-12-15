@@ -27,8 +27,8 @@ export const SITE = 'https://aldanchenko.github.io/deskhours-site/';
 
 // The App Store page, once Desk Hours is out. Until then the store button is a
 // "Coming soon" badge with no link. Set both, rebuild and push on release day.
-export const APP_STORE = null; // 'https://apps.apple.com/app/id…'
-export const APP_ID = null; // '…'
+export const APP_STORE = 'https://apps.apple.com/app/id6832898751';
+export const APP_ID = '6832898751';
 
 export const EMAIL = 'alex.d.code@icloud.com';
 
