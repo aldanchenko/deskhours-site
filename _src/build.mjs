@@ -7,10 +7,10 @@
 // publishes _src/ (folders starting with "_" are skipped). Same layout as the
 // Vorbi site.
 //
-// English lives at the root and is the x-default; Russian under ru/, Ukrainian
-// under uk/. The root page sends a first-time visitor whose browser asks for
-// Russian or Ukrainian to that version; a language picked in the switcher is
-// remembered and wins over the browser.
+// English lives at the root and is the x-default; every other language has a
+// folder of its own (de/, es/, fr/, pt/, ru/, uk/). The root page sends a
+// first-time visitor whose browser asks for one of them to that version; a
+// language picked in the switcher is remembered and wins over the browser.
 //
 // privacy.html is the privacy URL for App Store Connect and support.html the
 // support URL: both must keep their paths.
@@ -33,11 +33,14 @@ export const APP_ID = '6832898751';
 export const EMAIL = 'alex.d.code@icloud.com';
 
 // The developer's own site, in the page's language (footer "Made by" line).
+// That site speaks en, ru and uk; the other languages get the English one.
 const MAKER_SITE = { en: 'https://alex-d-code.github.io/', ru: 'https://alex-d-code.github.io/ru/', uk: 'https://alex-d-code.github.io/uk/' };
+const makerSite = lang => MAKER_SITE[lang] ?? MAKER_SITE.en;
 
-const LANGS = ['en', 'ru', 'uk'];
-const PREFIX = { en: '', ru: 'ru/', uk: 'uk/' };
-const OG_LOCALE = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA' };
+// The app's own languages, in the order its Settings → Language lists them.
+const LANGS = ['en', 'de', 'es', 'fr', 'pt', 'ru', 'uk'];
+const PREFIX = Object.fromEntries(LANGS.map(l => [l, l === 'en' ? '' : `${l}/`]));
+const OG_LOCALE = { en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ru: 'ru_RU', uk: 'uk_UA' };
 
 const UI = {
   en: {
@@ -48,6 +51,47 @@ const UI = {
     langLabel: 'Language', navLabel: 'Main',
     rights: 'All rights reserved.', madeBy: 'Made by',
     notFound: 'Page not found', notFoundText: 'This page does not exist. Try the home page.',
+    contact: 'Contact',
+  },
+  de: {
+    name: 'Deutsch', short: 'DE',
+    features: 'Funktionen', pro: 'Pro', support: 'Support',
+    privacy: 'Datenschutzrichtlinie', terms: 'Nutzungsbedingungen',
+    storeSmall: 'Laden im', soonSmall: 'Bald im', home: 'Start',
+    langLabel: 'Sprache', navLabel: 'Menü',
+    rights: 'Alle Rechte vorbehalten.', madeBy: 'Entwickelt von',
+    notFound: 'Seite nicht gefunden', notFoundText: 'Diese Seite gibt es nicht. Versuch es mit der Startseite.',
+    contact: 'Kontakt',
+  },
+  es: {
+    name: 'Español', short: 'ES',
+    features: 'Funciones', pro: 'Pro', support: 'Soporte',
+    privacy: 'Política de privacidad', terms: 'Condiciones de uso',
+    storeSmall: 'Descárgalo en el', soonSmall: 'Muy pronto en el', home: 'Inicio',
+    langLabel: 'Idioma', navLabel: 'Menú',
+    rights: 'Todos los derechos reservados.', madeBy: 'Hecho por',
+    notFound: 'Página no encontrada', notFoundText: 'Esta página no existe. Prueba con la página de inicio.',
+    contact: 'Contacto',
+  },
+  fr: {
+    name: 'Français', short: 'FR',
+    features: 'Fonctions', pro: 'Pro', support: 'Assistance',
+    privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation',
+    storeSmall: 'Télécharger dans l’', soonSmall: 'Bientôt dans l’', home: 'Accueil',
+    langLabel: 'Langue', navLabel: 'Menu',
+    rights: 'Tous droits réservés.', madeBy: 'Créé par',
+    notFound: 'Page introuvable', notFoundText: 'Cette page n’existe pas. Essayez la page d’accueil.',
+    contact: 'Contact',
+  },
+  pt: {
+    name: 'Português (Brasil)', short: 'PT',
+    features: 'Recursos', pro: 'Pro', support: 'Suporte',
+    privacy: 'Política de Privacidade', terms: 'Termos de Uso',
+    storeSmall: 'Baixar na', soonSmall: 'Em breve na', home: 'Início',
+    langLabel: 'Idioma', navLabel: 'Menu',
+    rights: 'Todos os direitos reservados.', madeBy: 'Feito por',
+    notFound: 'Página não encontrada', notFoundText: 'Esta página não existe. Tente a página inicial.',
+    contact: 'Contato',
   },
   ru: {
     name: 'Русский', short: 'RU',
@@ -57,6 +101,7 @@ const UI = {
     langLabel: 'Язык', navLabel: 'Меню',
     rights: 'Все права защищены.', madeBy: 'Разработчик:',
     notFound: 'Страница не найдена', notFoundText: 'Такой страницы нет. Попробуйте главную.',
+    contact: 'Связь',
   },
   uk: {
     name: 'Українська', short: 'UK',
@@ -66,6 +111,7 @@ const UI = {
     langLabel: 'Мова', navLabel: 'Меню',
     rights: 'Усі права захищені.', madeBy: 'Розробник:',
     notFound: 'Сторінку не знайдено', notFoundText: 'Такої сторінки немає. Спробуйте головну.',
+    contact: 'Звʼязок',
   },
 };
 
@@ -82,11 +128,12 @@ const rootOf = p => '../'.repeat(p.split('/').length - 1);
 const APPLE_LOGO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
 
 // Runs in <head> of the root page only, before anything paints.
-const LANG_REDIRECT = `<script>(function(){var s;try{s=localStorage.getItem('deskhours-lang')}catch(e){}
-if(s){if(s==='ru'||s==='uk')location.replace(s+'/');return}
+const OTHER_LANGS = JSON.stringify(LANGS.filter(l => l !== 'en'));
+const LANG_REDIRECT = `<script>(function(){var o=${OTHER_LANGS},s;try{s=localStorage.getItem('deskhours-lang')}catch(e){}
+if(s){if(o.indexOf(s)>=0)location.replace(s+'/');return}
 var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
 for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);
-if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();</script>`;
+if(c==='en')return;if(o.indexOf(c)>=0){location.replace(c+'/');return}}})();</script>`;
 
 const REMEMBER_LANG = `<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('deskhours-lang',a.dataset.lang)}catch(e){}})});</script>`;
 
@@ -118,10 +165,11 @@ function layout(c, { file, title, description, body, alternates = {}, jsonld = [
     ? alts.map(([l, f]) => `<link rel="alternate" hreflang="${l}" href="${urlOf(f)}">`).join('\n') +
       (alternates.en ? `\n<link rel="alternate" hreflang="x-default" href="${urlOf(alternates.en)}">` : '')
     : '';
+  // Seven languages: a menu under the current one's code rather than a row.
   const switcher = LANGS.map(l => {
     const target = alternates[l] ? root + alternates[l].replace(/index\.html$/, '') : root + PREFIX[l];
     const current = l === lang ? ' aria-current="page"' : '';
-    return `<a href="${target || './'}" hreflang="${l}" lang="${l}" data-lang="${l}" title="${UI[l].name}"${current}>${UI[l].short}</a>`;
+    return `<a href="${target || './'}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}>${UI[l].name}</a>`;
   }).join('');
   const ld = jsonld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replaceAll('</', '<\\/')}</script>`).join('\n');
   const ogAlt = LANGS.filter(l => l !== lang && alternates[l]).map(l => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join('\n');
@@ -169,7 +217,10 @@ ${ld}
       <a href="${home}#pricing">${ui.pro}</a>
       <a href="${c.support}">${ui.support}</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="${ui.langLabel}">${switcher}</div>
+    <details class="lang-menu">
+      <summary aria-label="${ui.langLabel}: ${ui.name}">${ui.short}</summary>
+      <div class="lang-menu__list" role="group" aria-label="${ui.langLabel}">${switcher}</div>
+    </details>
   </div>
 </header>
 
@@ -187,7 +238,7 @@ ${body.trim()}
     </nav>
     <p class="footer__langs">${LANGS.map(l => `<a href="${root}${PREFIX[l]}" hreflang="${l}" lang="${l}" data-lang="${l}">${UI[l].name}</a>`).join(' · ')}</p>
     <p class="footer__copy"><a href="mailto:${EMAIL}">${EMAIL}</a> · &copy; 2026 Desk Hours. ${ui.rights}</p>
-    <p class="footer__copy">${ui.madeBy} <a href="${MAKER_SITE[lang]}">alex.d.code</a></p>
+    <p class="footer__copy">${ui.madeBy} <a href="${makerSite(lang)}">alex.d.code</a></p>
   </div>
 </footer>
 ${REMEMBER_LANG}
@@ -246,7 +297,7 @@ for (const [page, fileOf] of [['home', l => `${PREFIX[l]}index.html`], ['support
   }
 }
 
-// ── Privacy, from the app repo's docs/privacy-policy{,.ru,.uk}.md ─────────
+// ── Privacy, from the app repo's docs/privacy-policy{,.<lang>}.md ─────────
 // _src/content/privacy.<lang>.md are copies of those files: change both
 // together. A small Markdown subset: "# " title, "## " headings, paragraphs,
 // [links](url), "- " lists. The line under the title is "Last updated: …".
@@ -256,6 +307,10 @@ const PRIVACY_LASTMOD = '2026-12-02';
 
 const DESCRIPTIONS = {
   en: 'How Desk Hours handles your data: no accounts, no analytics, no ads. Your hours stay on your device and in your own iCloud.',
+  de: 'Wie Desk Hours mit deinen Daten umgeht: keine Accounts, keine Analysen, keine Werbung. Deine Stunden bleiben auf deinem Gerät und in deiner iCloud.',
+  es: 'Cómo trata Desk Hours tus datos: sin cuentas, sin analíticas, sin anuncios. Tus horas se quedan en tu dispositivo y en tu propio iCloud.',
+  fr: 'Comment Desk Hours traite vos données : ni compte, ni analyse, ni publicité. Vos heures restent sur votre appareil et dans votre iCloud.',
+  pt: 'Como o Desk Hours trata seus dados: sem contas, sem análises, sem anúncios. Suas horas ficam no seu dispositivo e no seu próprio iCloud.',
   ru: 'Как Desk Hours обращается с вашими данными: без аккаунтов, аналитики и рекламы. Ваши часы остаются на устройстве и в вашем iCloud.',
   uk: 'Як Desk Hours поводиться з вашими даними: без акаунтів, аналітики й реклами. Ваші години лишаються на пристрої та у вашому iCloud.',
 };
@@ -301,7 +356,7 @@ function markdownPage(md) {
 </section>
 <div class="page-content prose">
 ${p.html}
-<h2>${lang === 'en' ? 'Contact' : lang === 'ru' ? 'Связь' : 'Звʼязок'}</h2>
+<h2>${c.ui.contact}</h2>
 <p>${c.email}</p>
 </div>`;
     const title = `${p.title} — Desk Hours`;

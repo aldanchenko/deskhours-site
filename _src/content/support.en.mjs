@@ -8,7 +8,7 @@ export default c => {
     ['I paid for Pro, but it is still locked',
       `Open <strong>Settings → Desk Hours Pro</strong> and tap <strong>Restore Purchases</strong>, signed in with the Apple Account you bought it with. If it stays locked, email ${c.email} with the order number from your Apple receipt.`],
     ['How do I change the app language?',
-      'Go to <strong>Settings → Language</strong> and choose System, English, Russian or Ukrainian. The app switches at once, and so do its widgets and Live Activity.'],
+      'Go to <strong>Settings → Language</strong> and choose System or one of seven languages: English, German, Spanish, French, Portuguese, Russian or Ukrainian. The app switches at once, and so do its widgets and Live Activity.'],
     ['I forgot to stop the timer',
       'Desk Hours notices a timer that ran on and asks on Today when you finished; nothing after that time counts. Any session can also be edited in <strong>Sessions</strong>.'],
     ['I forgot to start the timer',

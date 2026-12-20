@@ -117,7 +117,7 @@ export default c => ({
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🏷️</div>
         <h3>Tags <span class="plan__tag">Pro</span></h3>
-        <p>Tag work by project or client, even two at once, and see where the hours went this week or month.</p>
+        <p>Tag work by project or client, even two at once, and see where the hours went this week or month. Give a tag hours a week, and Desk Hours tells you when they’re in.</p>
       </div>
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🛑</div>
@@ -142,12 +142,12 @@ export default c => ({
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🖼️</div>
         <h3>Share your day</h3>
-        <p>A picture of your day — hours, sessions, streak — with one of your photos behind it if you like.</p>
+        <p>A picture of today or any day before — hours, sessions, streak — with one of your photos behind it if you like.</p>
       </div>
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🔒</div>
         <h3>Private</h3>
-        <p>No account, no analytics, no ads. Your hours stay on your device, in English, Russian or Ukrainian.</p>
+        <p>No account, no analytics, no ads. Your hours stay on your device. In English, German, Spanish, French, Portuguese, Russian and Ukrainian.</p>
       </div>
     </div>
   </div>

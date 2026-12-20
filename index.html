@@ -7,6 +7,10 @@
 <meta name="description" content="Track your work hours on iPhone and iPad against a daily goal, and get a nudge when it’s time to close the laptop. No account, no ads.">
 <link rel="canonical" href="https://aldanchenko.github.io/deskhours-site/">
 <link rel="alternate" hreflang="en" href="https://aldanchenko.github.io/deskhours-site/">
+<link rel="alternate" hreflang="de" href="https://aldanchenko.github.io/deskhours-site/de/">
+<link rel="alternate" hreflang="es" href="https://aldanchenko.github.io/deskhours-site/es/">
+<link rel="alternate" hreflang="fr" href="https://aldanchenko.github.io/deskhours-site/fr/">
+<link rel="alternate" hreflang="pt" href="https://aldanchenko.github.io/deskhours-site/pt/">
 <link rel="alternate" hreflang="ru" href="https://aldanchenko.github.io/deskhours-site/ru/">
 <link rel="alternate" hreflang="uk" href="https://aldanchenko.github.io/deskhours-site/uk/">
 <link rel="alternate" hreflang="x-default" href="https://aldanchenko.github.io/deskhours-site/">
@@ -22,6 +26,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,13 +39,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=e0a75ec6">
-<script>(function(){var s;try{s=localStorage.getItem('deskhours-lang')}catch(e){}
-if(s){if(s==='ru'||s==='uk')location.replace(s+'/');return}
+<link rel="stylesheet" href="assets/css/style.css?v=28717bd4">
+<script>(function(){var o=["de","es","fr","pt","ru","uk"],s;try{s=localStorage.getItem('deskhours-lang')}catch(e){}
+if(s){if(o.indexOf(s)>=0)location.replace(s+'/');return}
 var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
 for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);
-if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desk Hours","alternateName":"Desk Hours: Work Hours Tracker","url":"https://aldanchenko.github.io/deskhours-site/","description":"Track your work hours on iPhone and iPad against a daily goal, and get a nudge when it’s time to close the laptop. No account, no ads.","inLanguage":["en","ru","uk"],"operatingSystem":"iOS, iPadOS","applicationCategory":"BusinessApplication","downloadUrl":"https://apps.apple.com/app/id6832898751","installUrl":"https://apps.apple.com/app/id6832898751","image":"https://aldanchenko.github.io/deskhours-site/assets/img/apple-touch-icon.png","screenshot":"https://aldanchenko.github.io/deskhours-site/assets/img/og-en.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+if(c==='en')return;if(o.indexOf(c)>=0){location.replace(c+'/');return}}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desk Hours","alternateName":"Desk Hours: Work Hours Tracker","url":"https://aldanchenko.github.io/deskhours-site/","description":"Track your work hours on iPhone and iPad against a daily goal, and get a nudge when it’s time to close the laptop. No account, no ads.","inLanguage":["en","de","es","fr","pt","ru","uk"],"operatingSystem":"iOS, iPadOS","applicationCategory":"BusinessApplication","downloadUrl":"https://apps.apple.com/app/id6832898751","installUrl":"https://apps.apple.com/app/id6832898751","image":"https://aldanchenko.github.io/deskhours-site/assets/img/apple-touch-icon.png","screenshot":"https://aldanchenko.github.io/deskhours-site/assets/img/og-en.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Desk Hours free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The timer, daily, weekly and monthly goals, the reminders, widgets and the last 30 days of history are free for good. Desk Hours Pro adds your whole history, tags, boundaries, the overtime bank, the stop time, iCloud Sync and more."}},{"@type":"Question","name":"How does Pro work?","acceptedAnswer":{"@type":"Answer","text":"Pick a yearly subscription, which starts with a free trial, or buy Pro once and keep it. Either one unlocks Pro on your iPhone and iPad. A subscription can be cancelled any time in your Apple Account’s subscriptions."}},{"@type":"Question","name":"What happens to my data if Pro ends?","acceptedAnswer":{"@type":"Answer","text":"Nothing is deleted. Pro features pause, and your history, tags and days off are all there again when Pro is back."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up, no analytics and no ads. Your hours stay on your device; with iCloud Sync they travel through your own iCloud, and we never see them."}},{"@type":"Question","name":"Does it work on the Mac?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Desk Hours is on iPhone and iPad today; a Mac version, with the timer in the menu bar, is on the way."}},{"@type":"Question","name":"Can I bill clients with it?","acceptedAnswer":{"@type":"Answer","text":"It isn’t a billing tool: there are no rates or invoices. Tags show how much time each project or client took, and CSV export gives you every session in a spreadsheet."}}]}</script>
 </head>
 <body>
@@ -50,7 +58,10 @@ if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();<
       <a href="#pricing">Pro</a>
       <a href="support.html">Support</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" data-lang="en" title="English" aria-current="page">EN</a><a href="ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UK</a></div>
+    <details class="lang-menu">
+      <summary aria-label="Language: English">EN</summary>
+      <div class="lang-menu__list" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="pt/" hreflang="pt" lang="pt" data-lang="pt">Português (Brasil)</a><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></div>
+    </details>
   </div>
 </header>
 
@@ -138,7 +149,7 @@ if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();<
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🏷️</div>
         <h3>Tags <span class="plan__tag">Pro</span></h3>
-        <p>Tag work by project or client, even two at once, and see where the hours went this week or month.</p>
+        <p>Tag work by project or client, even two at once, and see where the hours went this week or month. Give a tag hours a week, and Desk Hours tells you when they’re in.</p>
       </div>
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🛑</div>
@@ -163,12 +174,12 @@ if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();<
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🖼️</div>
         <h3>Share your day</h3>
-        <p>A picture of your day — hours, sessions, streak — with one of your photos behind it if you like.</p>
+        <p>A picture of today or any day before — hours, sessions, streak — with one of your photos behind it if you like.</p>
       </div>
       <div class="feature-card">
         <div class="feature-card__icon" aria-hidden="true">🔒</div>
         <h3>Private</h3>
-        <p>No account, no analytics, no ads. Your hours stay on your device, in English, Russian or Ukrainian.</p>
+        <p>No account, no analytics, no ads. Your hours stay on your device. In English, German, Spanish, French, Portuguese, Russian and Ukrainian.</p>
       </div>
     </div>
   </div>
@@ -271,7 +282,7 @@ if(c==='en')return;if(c==='ru'||c==='uk'){location.replace(c+'/');return}}})();<
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
     </nav>
-    <p class="footer__langs"><a href="" hreflang="en" lang="en" data-lang="en">English</a> · <a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a> · <a href="uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></p>
+    <p class="footer__langs"><a href="" hreflang="en" lang="en" data-lang="en">English</a> · <a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="es/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="pt/" hreflang="pt" lang="pt" data-lang="pt">Português (Brasil)</a> · <a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a> · <a href="uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></p>
     <p class="footer__copy"><a href="mailto:alex.d.code@icloud.com">alex.d.code@icloud.com</a> · &copy; 2026 Desk Hours. All rights reserved.</p>
     <p class="footer__copy">Made by <a href="https://alex-d-code.github.io/">alex.d.code</a></p>
   </div>

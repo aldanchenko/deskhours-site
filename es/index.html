@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Hours — el control de horas que te dice cuándo parar</title>
+<meta name="description" content="Registra tus horas de trabajo en iPhone y iPad con un objetivo diario y recibe un aviso cuando toca cerrar el portátil. Sin cuenta ni anuncios.">
+<link rel="canonical" href="https://aldanchenko.github.io/deskhours-site/es/">
+<link rel="alternate" hreflang="en" href="https://aldanchenko.github.io/deskhours-site/">
+<link rel="alternate" hreflang="de" href="https://aldanchenko.github.io/deskhours-site/de/">
+<link rel="alternate" hreflang="es" href="https://aldanchenko.github.io/deskhours-site/es/">
+<link rel="alternate" hreflang="fr" href="https://aldanchenko.github.io/deskhours-site/fr/">
+<link rel="alternate" hreflang="pt" href="https://aldanchenko.github.io/deskhours-site/pt/">
+<link rel="alternate" hreflang="ru" href="https://aldanchenko.github.io/deskhours-site/ru/">
+<link rel="alternate" hreflang="uk" href="https://aldanchenko.github.io/deskhours-site/uk/">
+<link rel="alternate" hreflang="x-default" href="https://aldanchenko.github.io/deskhours-site/">
+<meta name="apple-itunes-app" content="app-id=6832898751">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desk Hours">
+<meta property="og:title" content="Desk Hours — el control de horas que te dice cuándo parar">
+<meta property="og:description" content="Registra tus horas de trabajo en iPhone y iPad con un objetivo diario y recibe un aviso cuando toca cerrar el portátil. Sin cuenta ni anuncios.">
+<meta property="og:url" content="https://aldanchenko.github.io/deskhours-site/es/">
+<meta property="og:image" content="https://aldanchenko.github.io/deskhours-site/assets/img/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=28717bd4">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desk Hours","alternateName":"Desk Hours: Control horario","url":"https://aldanchenko.github.io/deskhours-site/es/","description":"Registra tus horas de trabajo en iPhone y iPad con un objetivo diario y recibe un aviso cuando toca cerrar el portátil. Sin cuenta ni anuncios.","inLanguage":["en","de","es","fr","pt","ru","uk"],"operatingSystem":"iOS, iPadOS","applicationCategory":"BusinessApplication","downloadUrl":"https://apps.apple.com/app/id6832898751","installUrl":"https://apps.apple.com/app/id6832898751","image":"https://aldanchenko.github.io/deskhours-site/assets/img/apple-touch-icon.png","screenshot":"https://aldanchenko.github.io/deskhours-site/assets/img/og-es.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Desk Hours es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. El temporizador, los objetivos diarios, semanales y mensuales, los recordatorios, los widgets y los últimos 30 días de historial son gratis para siempre. Desk Hours Pro añade todo tu historial, etiquetas, límites, la bolsa de horas extra, la hora de parar, la sincronización con iCloud y más."}},{"@type":"Question","name":"¿Cómo funciona Pro?","acceptedAnswer":{"@type":"Answer","text":"Elige una suscripción anual, que empieza con una prueba gratuita, o compra Pro una vez y quédatelo. Cualquiera de las dos desbloquea Pro en tu iPhone y tu iPad. Una suscripción se puede cancelar cuando quieras en las suscripciones de tu cuenta de Apple."}},{"@type":"Question","name":"¿Qué pasa con mis datos si Pro termina?","acceptedAnswer":{"@type":"Answer","text":"No se borra nada. Las funciones Pro se pausan, y tu historial, tus etiquetas y tus días libres vuelven a estar ahí cuando recuperas Pro."}},{"@type":"Question","name":"¿Necesito una cuenta?","acceptedAnswer":{"@type":"Answer","text":"No. No hay registro, ni analíticas, ni anuncios. Tus horas se quedan en tu dispositivo; con la sincronización con iCloud viajan por tu propio iCloud, y nosotros nunca las vemos."}},{"@type":"Question","name":"¿Funciona en el Mac?","acceptedAnswer":{"@type":"Answer","text":"Todavía no. Desk Hours está hoy en iPhone y iPad; una versión para Mac, con el temporizador en la barra de menús, está en camino."}},{"@type":"Question","name":"¿Puedo facturar a clientes con ella?","acceptedAnswer":{"@type":"Answer","text":"No es una herramienta de facturación: no hay tarifas ni facturas. Las etiquetas muestran cuánto tiempo se llevó cada proyecto o cliente, y la exportación a CSV te da cada sesión en una hoja de cálculo."}}]}</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="../es/" class="nav__logo"><img src="../assets/img/icon-128.png" width="32" height="32" alt=""><span>Desk Hours</span></a>
+    <nav class="nav__links" aria-label="Menú">
+      <a href="../es/#features">Funciones</a>
+      <a href="../es/#pricing">Pro</a>
+      <a href="../es/support.html">Soporte</a>
+    </nav>
+    <details class="lang-menu">
+      <summary aria-label="Idioma: Español">ES</summary>
+      <div class="lang-menu__list" role="group" aria-label="Idioma"><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português (Brasil)</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></div>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__badge">App para iPhone y iPad</p>
+      <h1 class="hero__title">El control de horas <span class="accent">que te dice cuándo parar</span></h1>
+      <p class="hero__subtitle">
+        Fija un objetivo diario e inicia el temporizador. Desk Hours mide el tiempo mientras trabajas: un aviso media hora
+        antes de tu objetivo y otro al cumplirlo, incluso con la app cerrada. Nunca un recordatorio para trabajar más.
+      </p>
+      <div class="hero__cta"><a class="btn-store btn-store--large" href="https://apps.apple.com/app/id6832898751"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Descárgalo en el</small><strong>App Store</strong></span></a></div>
+      <p class="hero__note">Gratis · Sin cuenta · Sin anuncios</p>
+    </div>
+    <div class="hero__media">
+      <img class="shot shot--hero" src="../assets/img/shots/es/running.webp" width="540" height="1174" alt="Hoy en Desk Hours: el temporizador en marcha y el anillo llenándose hacia el objetivo diario" loading="eager" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="today">
+  <div class="container split">
+    <div>
+      <h2 class="section-title section-title--left">Un anillo, un objetivo</h2>
+      <p class="lead">
+        El anillo de Hoy se llena mientras trabajas. Pausa para comer, para cuando termines; una sesión que sigue en marcha a
+        medianoche se reparte entre los dos días, y un temporizador que olvidaste parar se corrige con un toque.
+      </p>
+      <p class="lead">
+        Cuando cumples el objetivo, Desk Hours te lo dice y te ayuda a dejar atrás el día
+        con un breve plan para mañana.
+      </p>
+    </div>
+    <ul class="checks">
+      <li>Objetivos diarios, semanales y mensuales, contados en tus días laborables</li>
+      <li>Balance semanal: ¿trabajaste de más un día? El resto de la semana se aligera</li>
+      <li>Un recordatorio para ir cerrando antes del objetivo o de la hora de parar</li>
+      <li>El temporizador en la pantalla bloqueada mientras trabajas</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <h2 class="section-title">Todo para una jornada que termina</h2>
+    <p class="section-subtitle">Un temporizador, un objetivo y un aviso, y lo necesario para que el trabajo se quede en su horario.</p>
+    <div class="features__grid">
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">⏱️</div>
+        <h3>Un temporizador con objetivo</h3>
+        <p>Inicia, pausa, para. El anillo muestra el día de hoy frente a tu objetivo diario.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🔔</div>
+        <h3>Un aviso para parar</h3>
+        <p>Un aviso media hora antes de tu objetivo y otro al cumplirlo, programados en tu dispositivo, así que llegan incluso con la app cerrada.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🌅</div>
+        <h3>El cierre del día</h3>
+        <p>Al cumplir el objetivo: lo que hiciste hoy y un par de cosas para mañana, apuntadas para que puedan esperar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">📅</div>
+        <h3>Sesiones</h3>
+        <p>Cada tramo de trabajo por día. Añade tiempo que olvidaste registrar, corrige un inicio o un final, vuelve a cualquier día.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">📊</div>
+        <h3>Estadísticas</h3>
+        <p>Tu semana y tu mes en horas, día a día, frente a los objetivos que te pusiste.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🌙</div>
+        <h3>Límites <span class="plan__tag">Pro</span></h3>
+        <p>Con qué frecuencia el trabajo se cuela en tus noches y días libres, cuánto duran tus jornadas y cuándo terminan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🌳</div>
+        <h3>Bolsa de horas extra <span class="plan__tag">Pro</span></h3>
+        <p>Las horas extra se acumulan semana a semana: convierte un día completo de ellas en un día libre.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🏷️</div>
+        <h3>Etiquetas <span class="plan__tag">Pro</span></h3>
+        <p>Etiqueta el trabajo por proyecto o cliente, incluso dos a la vez, y mira adónde fueron las horas de la semana o del mes. Dale a una etiqueta horas a la semana y Desk Hours te avisará cuando las cumplas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🛑</div>
+        <h3>Hora de parar <span class="plan__tag">Pro</span></h3>
+        <p>Un recordatorio de cuándo debería acabar la jornada, sean las horas que sean, y una pregunta antes de trabajar en un día libre.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">📱</div>
+        <h3>Widgets y Siri</h3>
+        <p>Widgets para la pantalla de inicio y la pantalla bloqueada, el temporizador en la pantalla bloqueada y en la Dynamic Island, un botón en el centro de control y Siri.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🎯</div>
+        <h3>Enfoque con pausas</h3>
+        <p>Intervalos de enfoque con pausas cortas y largas, al estilo Pomodoro, en el propio anillo. Las pausas cuentan como trabajo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🛡️</div>
+        <h3>Menos distracciones</h3>
+        <p>Elige apps que se quedan cerradas mientras el temporizador está en marcha: tres gratis, todas las que quieras con Pro.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🖼️</div>
+        <h3>Comparte tu día</h3>
+        <p>Una imagen de hoy o de cualquier día anterior (horas, sesiones, racha), con una de tus fotos detrás si quieres.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon" aria-hidden="true">🔒</div>
+        <h3>Privado</h3>
+        <p>Sin cuenta, sin analíticas, sin anuncios. Tus horas se quedan en tu dispositivo. En español, inglés, alemán, francés, portugués, ruso y ucraniano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt screenshots" id="screenshots">
+  <div class="container">
+    <h2 class="section-title">Así se ve</h2>
+    <p class="section-subtitle">Pantallas tranquilas que muestran el día, no un panel de control.</p>
+  </div>
+  <div class="screenshots__scroll" tabindex="0" aria-label="Capturas de pantalla">
+    <div class="screenshots__track">
+      <img class="shot" src="../assets/img/shots/es/today.webp" width="540" height="1174" alt="Hoy: el anillo del objetivo diario y la semana hasta ahora" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/running.webp" width="540" height="1174" alt="El temporizador en marcha, con etiquetas de dos proyectos" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/sessions.webp" width="540" height="1174" alt="Sesiones: cada tramo de trabajo de un día" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/stats.webp" width="540" height="1174" alt="Estadísticas: las horas de esta semana frente al objetivo" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/tags.webp" width="540" height="1174" alt="Estadísticas por etiqueta del mes" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/end-of-day.webp" width="540" height="1174" alt="El cierre del día: objetivo cumplido" loading="lazy" decoding="async">
+      <img class="shot" src="../assets/img/shots/es/plan.webp" width="540" height="1174" alt="Un plan para mañana, apuntado" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div class="panel">
+      <h2>Para quién es</h2>
+      <p>Para autónomos, para quien teletrabaja y para cualquiera cuya oficina está donde esté el portátil, y que suele seguir mucho después de que la jornada debería haber terminado.</p>
+    </div>
+    <div class="panel">
+      <h2>Lo que no es</h2>
+      <p>No es una herramienta de facturación: ni tarifas, ni facturas, ni clientes que configurar. Tampoco es un potenciador de productividad: cuenta tus horas para que puedas parar, no para exprimir más.</p>
+      <p>Hecha por un desarrollador independiente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="pricing">
+  <div class="container">
+    <h2 class="section-title">Gratis, y Pro cuando quieras más</h2>
+    <p class="section-subtitle">La parte gratuita es toda la rutina diaria, no una demo.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratis</h3>
+        <ul class="checks checks--small">
+          <li>Temporizador, objetivos diarios, semanales y mensuales</li>
+          <li>El aviso para parar y el recordatorio para ir cerrando</li>
+          <li>El cierre del día y un plan para mañana</li>
+          <li>Los últimos 30 días de sesiones</li>
+          <li>Widgets, Actividad en vivo, centro de control, Siri</li>
+          <li>Intervalos de enfoque y bloqueo de 3 apps</li>
+          <li>Copia de seguridad y restauración</li>
+        </ul>
+      </div>
+      <div class="plan plan--pro">
+        <h3>Desk Hours Pro <span class="plan__tag">anual o de una vez</span></h3>
+        <ul class="checks checks--small">
+          <li>Todo tu historial</li>
+          <li>Etiquetas con horas a la semana y la tarjeta de límites</li>
+          <li>Bolsa de horas extra y días libres</li>
+          <li>Hora de parar y «Mantener libres los días libres»</li>
+          <li>Sincronización con iCloud y exportación a CSV</li>
+          <li>Bloqueo de todas las apps, categorías y sitios web que quieras</li>
+          <li>Una suscripción anual con prueba gratuita, o una compra única</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container container--text">
+    <h2 class="section-title">Preguntas</h2>
+    <div class="faq">
+      <details><summary>¿Desk Hours es gratis?</summary><p>Sí. El temporizador, los objetivos diarios, semanales y mensuales, los recordatorios, los widgets y los últimos 30 días de historial son gratis para siempre. Desk Hours Pro añade todo tu historial, etiquetas, límites, la bolsa de horas extra, la hora de parar, la sincronización con iCloud y más.</p></details>
+      <details><summary>¿Cómo funciona Pro?</summary><p>Elige una suscripción anual, que empieza con una prueba gratuita, o compra Pro una vez y quédatelo. Cualquiera de las dos desbloquea Pro en tu iPhone y tu iPad. Una suscripción se puede cancelar cuando quieras en las suscripciones de tu cuenta de Apple.</p></details>
+      <details><summary>¿Qué pasa con mis datos si Pro termina?</summary><p>No se borra nada. Las funciones Pro se pausan, y tu historial, tus etiquetas y tus días libres vuelven a estar ahí cuando recuperas Pro.</p></details>
+      <details><summary>¿Necesito una cuenta?</summary><p>No. No hay registro, ni analíticas, ni anuncios. Tus horas se quedan en tu dispositivo; con la sincronización con iCloud viajan por tu propio iCloud, y nosotros nunca las vemos.</p></details>
+      <details><summary>¿Funciona en el Mac?</summary><p>Todavía no. Desk Hours está hoy en iPhone y iPad; una versión para Mac, con el temporizador en la barra de menús, está en camino.</p></details>
+      <details><summary>¿Puedo facturar a clientes con ella?</summary><p>No es una herramienta de facturación: no hay tarifas ni facturas. Las etiquetas muestran cuánto tiempo se llevó cada proyecto o cliente, y la exportación a CSV te da cada sesión en una hoja de cálculo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-section__inner">
+    <img src="../assets/img/icon-128.png" width="72" height="72" alt="" class="cta-section__icon">
+    <h2>Cierra el portátil a tiempo</h2>
+    <p>Gratis. Sin cuenta.</p>
+    <a class="btn-store btn-store--light btn-store--large" href="https://apps.apple.com/app/id6832898751"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Descárgalo en el</small><strong>App Store</strong></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="../es/" class="footer__brand"><img src="../assets/img/icon-128.png" width="28" height="28" alt=""><span>Desk Hours</span></a>
+    <nav class="footer__links">
+      <a href="../es/support.html">Soporte</a>
+      <a href="../es/privacy.html">Política de privacidad</a>
+      <a href="../terms.html">Condiciones de uso</a>
+    </nav>
+    <p class="footer__langs"><a href="../" hreflang="en" lang="en" data-lang="en">English</a> · <a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="../pt/" hreflang="pt" lang="pt" data-lang="pt">Português (Brasil)</a> · <a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a> · <a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></p>
+    <p class="footer__copy"><a href="mailto:alex.d.code@icloud.com">alex.d.code@icloud.com</a> · &copy; 2026 Desk Hours. Todos los derechos reservados.</p>
+    <p class="footer__copy">Hecho por <a href="https://alex-d-code.github.io/">alex.d.code</a></p>
+  </div>
+</footer>
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('deskhours-lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>

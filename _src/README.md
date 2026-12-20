@@ -15,21 +15,22 @@ pages as they are and does not publish `_src/`. Same setup as the Vorbi site.
 | What | Where |
 | --- | --- |
 | Page frame: head, SEO tags, nav, footer, sitemap | `build.mjs` |
-| Home page, one file per language | `content/home.{en,ru,uk}.mjs` |
-| Support (the App Store support URL) | `content/support.{en,ru,uk}.mjs` |
-| Privacy (the App Store privacy URL), one file per language | `content/privacy.{en,ru,uk}.md` |
+| Home page, one file per language | `content/home.<lang>.mjs` |
+| Support (the App Store support URL) | `content/support.<lang>.mjs` |
+| Privacy (the App Store privacy URL), one file per language | `content/privacy.<lang>.md` |
 | Terms of Use — English only | `content/terms.en.mjs` |
 | Screenshots and social images | `images.py` → `assets/img/shots/`, `assets/img/og-*.png` |
 | Styles | `../assets/css/style.css` |
 
-English is at the root and is the `x-default`; Russian is under `ru/`,
-Ukrainian under `uk/`. The root page sends a first-time visitor whose browser
-asks for Russian or Ukrainian to that version; a language picked in the
-switcher is remembered in `localStorage` and wins.
+English is at the root and is the `x-default`; the app's other languages
+(German, Spanish, French, Brazilian Portuguese, Russian, Ukrainian) live under
+`de/`, `es/`, `fr/`, `pt/`, `ru/` and `uk/`. The root page sends a first-time
+visitor whose browser asks for one of them to that version; a language picked
+in the menu at the top right is remembered in `localStorage` and wins.
 
 ## Things to keep true
 
-- **The privacy policy** files are copies of `docs/privacy-policy{,.ru,.uk}.md`
+- **The privacy policy** files are copies of `docs/privacy-policy{,.<lang>}.md`
   in the app repo; change both together, and `PRIVACY_LASTMOD` in `build.mjs`
   with them.
 - **What the site promises** is what the app does: see the notes at the top of
@@ -41,8 +42,8 @@ switcher is remembered in `localStorage` and wins.
 - **Screenshots** come from the app's own tour, not from a mock-up:
 
   ```
-  tool/screenshot_tour.sh <simulator-id> <dir>/en en   # in the app repo
-  tool/screenshot_tour.sh <simulator-id> <dir>/ru ru
-  tool/screenshot_tour.sh <simulator-id> <dir>/uk uk
+  for l in en de es fr pt ru uk; do                     # in the app repo
+    tool/screenshot_tour.sh <simulator-id> <dir>/$l $l
+  done
   python3 _src/images.py <dir>                          # here
   ```

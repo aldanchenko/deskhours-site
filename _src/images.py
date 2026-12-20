@@ -2,7 +2,8 @@
 
     python3 _src/images.py <dir>
 
-<dir> holds en/, ru/ and uk/, each the output of the app repo's
+<dir> holds a folder per language (en/, de/, es/, fr/, pt/, ru/, uk/), each the
+output of the app repo's
 `tool/screenshot_tour.sh <simulator-id> <dir>/<lang> <lang>`. Writes
 assets/img/shots/<lang>/<name>.webp (540 wide) and assets/img/og-<lang>.png
 (1200×630). Needs Pillow with WebP.
@@ -27,10 +28,15 @@ SHOTS = {
     'plan': '12_shutdown_ritual',
 }
 
+# iPhone and iPad only until the Mac app is in the App Store (IND-189).
 TAGLINE = {
-    'en': ('The work-hours tracker', 'that tells you to stop', 'iPhone & Mac'),
-    'ru': ('Трекер рабочего времени,', 'который напомнит остановиться', 'iPhone и Mac'),
-    'uk': ('Трекер робочого часу,', 'який нагадає зупинитися', 'iPhone і Mac'),
+    'en': ('The work-hours tracker', 'that tells you to stop', 'iPhone & iPad'),
+    'de': ('Der Arbeitszeit-Tracker,', 'der dir sagt, wann Schluss ist', 'iPhone & iPad'),
+    'es': ('El control de horas', 'que te dice cuándo parar', 'iPhone y iPad'),
+    'fr': ('Le suivi des heures', 'qui vous dit d’arrêter', 'iPhone et iPad'),
+    'pt': ('O controle de horas', 'que diz quando parar', 'iPhone e iPad'),
+    'ru': ('Трекер рабочего времени,', 'который напомнит остановиться', 'iPhone и iPad'),
+    'uk': ('Трекер робочого часу,', 'який нагадає зупинитися', 'iPhone і iPad'),
 }
 
 FONT = '/System/Library/Fonts/SFNS.ttf'
@@ -90,7 +96,7 @@ def og(lang, src):
 
 def main():
     root = Path(sys.argv[1])
-    for lang in ('en', 'ru', 'uk'):
+    for lang in TAGLINE:
         src = root / lang
         shots(lang, src)
         og(lang, src)
